@@ -1,89 +1,293 @@
-# Desarrollo de Aplicaciones Web y Móviles
+# Parcial 3 - Alerta Campus: Reportes Georreferenciados con Sensores, Clima y Supabase
 
-Repositorio principal de la asignatura **Desarrollo Móvil**, que recopila el **Primer Examen Parcial** y los **10 Retos Prácticos (Challengers)** desarrollados con **React**, **Vite**, **Ionic React**, **Capacitor**, **Firebase** (Auth, Cloud Firestore, Realtime Database), **Dexie.js (IndexedDB)**, **Sensores Nativos de Hardware**, **Supabase** (Auth, PostgreSQL RLS, Realtime y Storage), **Mapas con Leaflet** integrados con sensores de Capacitor y geocodificación con OpenCage, y **Consumo de APIs externas** (GIPHY) con Axios, además del **Proyecto Final: Manada**, desarrollado en equipo con **Gabriela Chávez**.
+Aplicación móvil desarrollada con **Ionic React**, **TypeScript** y **Capacitor** para reportar puntos del campus universitario que requieren atención (senderos bloqueados, zonas inundadas, luminarias dañadas, entre otros). Cada reporte registra la ubicación GPS del dispositivo, una lectura del acelerómetro de 3 segundos y el clima y la elevación del punto consultados en **Open-Meteo**. Toda la información se guarda en **Supabase** (Auth + PostgreSQL con RLS) y se visualiza en un mapa interactivo con **Leaflet**.
 
----
-
-## Proyecto Final: Manada
-
-**Red social y comunidad de mascotas en Cali.** Conecta a las familias con mascotas, las veterinarias y las tiendas de mascotas: momentos y paseos, reportes de mascotas perdidas, mapa de la comunidad, directorio con reseñas y chat en tiempo real con ubicación compartida.
-
-Un proyecto de **José Brayner Minotta Ruiz** y **Gabriela Chávez** ([@Chavezgaby08](https://github.com/Chavezgaby08)).
-
-**[Ver el proyecto en la rama `proyecto-final`](https://github.com/jbrayner123/Desarrollo-Movil/tree/proyecto-final)** · [Prototipo en Lovable](https://lovable.dev/preview/dHw1Cri5Sg5MDZilffmWwVOv42qVmFNA)
-
-Ionic React · TypeScript · Capacitor · Firebase (Auth y Firestore en tiempo real) · Cloudinary · Leaflet · OpenCage · Dexie · Cámara, GPS, notificaciones, red, vibración y batería.
-
-[![Pantallas de Manada](https://raw.githubusercontent.com/jbrayner123/Desarrollo-Movil/proyecto-final/docs/screenshots/00-resumen.jpg)](https://github.com/jbrayner123/Desarrollo-Movil/tree/proyecto-final)
+La interfaz tiene una identidad visual propia, basada en un diseño de referencia de alto contraste: fondo blanco, encabezados orgánicos en azul noche que "gotean" sobre el contenido, acentos en durazno, botones e inputs tipo píldora y una barra de navegación flotante.
 
 ---
 
-## 📌 Organización del Repositorio por Ramas
+## 1. Galería Visual
 
-Cada proyecto se encuentra alojado en una **rama independiente** con sus dependencias y código fuente listos para su compilación y ejecución directa:
+Evidencias de ejecución de la aplicación conectada al backend real (Supabase y Open-Meteo):
 
-| Rama | Proyecto | Tecnología | Descripción |
-| :--- | :--- | :--- | :--- |
-| [`parcial1-jose-brayner-minotta`](https://github.com/jbrayner123/Desarrollo-Movil/tree/parcial1-jose-brayner-minotta) | **Parcial 1: Sistema Hospitalario** | React + Ionic React | Contiene los 2 ejercicios del examen: PWA React (Gestión de Pacientes) e Ionic App (Visitas Médicas Domiciliarias) junto con sus evidencias fotográficas. |
-| [`challenger-01`](https://github.com/jbrayner123/Desarrollo-Movil/tree/challenger-01) | **Reto 1: Gestor de Contactos** | React + Vite | Componentes funcionales modulares (`Header`, `ContactForm`, `ContactList`, `ContactItem`, `Loader`) y manejo de estado CRUD con `useState` y `useEffect`. |
-| [`challenger-02`](https://github.com/jbrayner123/Desarrollo-Movil/tree/challenger-02) | **Reto 2: Gestor PWA** | React + Vite PWA | Evolución PWA con Service Worker, estrategia híbrida de caché (Precaché + Runtime Caching), manifest y despliegue en producción en Netlify. |
-| [`challenger-03`](https://github.com/jbrayner123/Desarrollo-Movil/tree/challenger-03) | **Reto 3: Task Manager Móvil** | Ionic React + Capacitor | Gestor de tareas con componentes nativos de Ionic (`IonPage`, `IonCard`, `IonCheckbox`), tachado dinámico y archivo compilado `TaskManager.apk` listo para Android. |
-| [`challenger-04`](https://github.com/jbrayner123/Desarrollo-Movil/tree/challenger-04) | **Reto 4: Storage y Rutas Protegidas** | Ionic React + TypeScript | Flujo de autenticación con credenciales demo, almacenamiento de token en `localStorage`, protección de rutas con recarga y cierre de sesión (Logout). |
-| [`challenger-05`](https://github.com/jbrayner123/Desarrollo-Movil/tree/challenger-05) | **Reto 5: Firebase Auth & Task Manager Pro** | Ionic React + TypeScript + Firebase | Autenticación completa con Firebase Auth, Context API desacoplada (`AuthContext`, `TasksContext`), aislamiento de tareas por usuario y rutas protegidas. |
-| [`challenger-06`](https://github.com/jbrayner123/Desarrollo-Movil/tree/challenger-06) | **Reto 6: Persistencia Multi-Motor y Sensor de Red** | Ionic React + TypeScript + Firestore + RTDB + Dexie + Capacitor | Persistencia en tres capas: Contactos en Cloud Firestore (`useCollection`), Tareas en Realtime Database (`useRealTimeCollection`), Frutas en Dexie IndexedDB (`useDexie`) offline-first y sensor `@capacitor/network` con bloqueo de escritura cuando `isOnline === false`. |
-| [`challenger-07`](https://github.com/jbrayner123/Desarrollo-Movil/tree/challenger-07) | **Reto 7: Laboratorio de Sensores Nativos** | Ionic React + TypeScript + Capacitor + APK Android | Panel de control de hardware (`Home.tsx`) y 9 pantallas dedicadas con Custom Hooks para Geolocation (GPS y tracking en vivo), Cámara (captura y galería), Acelerómetro (ejes X/Y/Z y detector Shake), Dispositivo (batería y UUID), Hápticos (impactos y vibración), Filesystem (lectura/escritura en Documents), Notificaciones Locales (programables), Push Notifications (FCM) y Red, con APK compilado `challenger-07-debug.apk`. |
-| [`challenger-08`](https://github.com/jbrayner123/Desarrollo-Movil/tree/challenger-08) | **Reto 8: Supabase Auth, PostgreSQL RLS, Realtime y Storage** | Ionic React + TypeScript + Capacitor + Supabase + APK Android | Autenticación con Supabase Auth, CRUD de tareas con Row Level Security (RLS), sincronización reactiva en vivo con Supabase Realtime (`postgres_changes`), captura de fotos con la cámara nativa (`@capacitor/camera`) y subida de avatar a Supabase Storage con políticas por usuario, con APK compilado `challenger-08-debug.apk`. |
-| [`challenger-09`](https://github.com/jbrayner123/Desarrollo-Movil/tree/challenger-09) | **Reto 9: Mapas con Leaflet y Sensores Nativos** | Ionic React + TypeScript + Capacitor + Leaflet + OpenCage + APK Android | Mapa interactivo con `react-leaflet` y seguimiento de ruta GPS (`@capacitor/geolocation`), verificación de red antes de consultar OpenCage o recargar el mapa (`@capacitor/network`), vibración al iniciar y detener el tracking (`@capacitor/haptics`), parada automática con batería por debajo del 15% (`@capacitor/device`), historial de rutas en JSON con `@capacitor/preferences` y geocodificación inversa con OpenCage Data, con APK compilado `challenger-09-debug.apk`. |
-| [`challenger-10`](https://github.com/jbrayner123/Desarrollo-Movil/tree/challenger-10) | **Reto 10: Consumo de APIs Externas con GIPHY** | Ionic React + TypeScript + Axios + Capacitor + APK Android | Buscador de GIFs que consume `GET /gifs/search` de la API de GIPHY con una instancia centralizada de Axios (`q`, `limit`, `offset`, `rating: "g"`, `lang: "en"`), API Key en variables de entorno (`VITE_GIPHY_API_KEY`), cancelación de búsquedas anteriores con `AbortController`, estados explícitos de carga, error, vacío y resultados, cuadrícula responsiva con `IonGrid` e `IonSpinner`, con APK compilado `challenger-10-debug.apk`. |
-| [`proyecto-final`](https://github.com/jbrayner123/Desarrollo-Movil/tree/proyecto-final) | **Proyecto Final: Manada** (José Brayner Minotta Ruiz y Gabriela Chávez) | Ionic React + TypeScript + Capacitor + Firebase + Cloudinary + Leaflet + OpenCage + Dexie + APK Android | Red social de mascotas en Cali con cuentas de dueño, veterinaria, petshop y administrador: feed en tiempo real (momentos, paseos, mascotas perdidas, tips y promociones), publicaciones con cámara y GPS, mapa de la comunidad, directorio con reseñas y verificación, chat en tiempo real con ubicación compartida, panel de negocio, panel de administración, reglas de seguridad de Firestore, notificaciones locales y modo sin conexión con Dexie. |
+### Acceso y registro
+
+| 01. Inicio de Sesión | 02. Crear Cuenta | 03. Error de Credenciales |
+| :---: | :---: | :---: |
+| ![01. Inicio de sesión](./docs/screenshots/01-inicio-sesion.jpg) | ![02. Registro](./docs/screenshots/02-registro.jpg) | ![03. Error](./docs/screenshots/03-error-credenciales.jpg) |
+
+### Mapa del campus
+
+| 04. Reportes en el Mapa | 05. Filtro por Categoría | 06. Ubicarme y Clima del Punto |
+| :---: | :---: | :---: |
+| ![04. Mapa](./docs/screenshots/04-mapa-reportes.jpg) | ![05. Filtro](./docs/screenshots/05-mapa-filtro.jpg) | ![06. Ubicarme](./docs/screenshots/06-mapa-ubicarme-clima.jpg) |
+
+| 07. Detalle del Reporte (Hoja Inferior) | 15. Mapa con el Nuevo Reporte | 16. Lista de Reportes |
+| :---: | :---: | :---: |
+| ![07. Detalle](./docs/screenshots/07-detalle-reporte.jpg) | ![15. Nuevo reporte](./docs/screenshots/15-mapa-nuevo-reporte.jpg) | ![16. Lista](./docs/screenshots/16-lista-reportes.jpg) |
+
+### Crear reporte en 3 pasos
+
+| 08. Paso 1: Ubicación y Clima | 09. Paso 2: Movimiento | 10. Paso 2: Midiendo (Cuenta Regresiva) |
+| :---: | :---: | :---: |
+| ![08. Paso 1](./docs/screenshots/08-paso1-ubicacion-clima.jpg) | ![09. Paso 2](./docs/screenshots/09-paso2-movimiento.jpg) | ![10. Midiendo](./docs/screenshots/10-paso2-midiendo.jpg) |
+
+| 11. Paso 2: Lectura Guardada | 12. Paso 3: Datos Incompletos | 13. Paso 3: Hallazgo Completo |
+| :---: | :---: | :---: |
+| ![11. Lectura lista](./docs/screenshots/11-paso2-lectura-lista.jpg) | ![12. Sin completar](./docs/screenshots/12-paso3-sin-completar.jpg) | ![13. Hallazgo](./docs/screenshots/13-paso3-hallazgo.jpg) |
+
+### Confirmación, perfil y manejo de errores
+
+| 14. Reporte Guardado | 17. Perfil y Cierre de Sesión | 18. Permiso de Ubicación Denegado |
+| :---: | :---: | :---: |
+| ![14. Guardado](./docs/screenshots/14-reporte-guardado.jpg) | ![17. Perfil](./docs/screenshots/17-perfil.jpg) | ![18. Error ubicación](./docs/screenshots/18-error-permiso-ubicacion.jpg) |
 
 ---
 
-## 💻 Instrucciones para Clonar y Cambiar de Rama
+## 2. Funcionalidades Implementadas
 
-Para clonar el repositorio completo y navegar entre los diferentes proyectos:
+### Autenticación con Supabase
+- Registro e inicio de sesión con correo y contraseña (`supabase.auth.signUp` y `signInWithPassword`).
+- La sesión se guarda en el almacenamiento local y se mantiene al cerrar y volver a abrir la app.
+- Cierre de sesión desde el perfil (`supabase.auth.signOut`).
+- Mensajes de error claros en español (credenciales incorrectas, correo inválido, contraseña corta, sin conexión).
+- Rutas protegidas: sin sesión solo se puede ver la pantalla de acceso.
 
-```bash
-# 1. Clonar el repositorio
-git clone https://github.com/jbrayner123/Desarrollo-Movil.git
-cd Desarrollo-Movil
+### Mapa con Leaflet y geolocalización
+- Carga todos los reportes guardados en Supabase y dibuja un marcador en forma de gota por cada uno, con el ícono de su categoría.
+- Al tocar un marcador se abre una hoja inferior con: categoría, descripción, fecha formateada, coordenadas, temperatura, elevación y humedad. La hoja se cierra con la X, tocando fuera o deslizándola hacia abajo.
+- Botón **"Ubicarme"**: solicita el permiso si no se tiene, obtiene la latitud y longitud reales del dispositivo, centra el mapa y coloca un marcador temporal.
+- Filtro por categoría (Obstáculo, Infraestructura, Otro) y contador de reportes.
+- Mapa base de **Esri World Street Map** en escala de grises: no requiere clave y permite el uso desde aplicaciones móviles.
 
-# 2. Cambiar a la rama del proyecto que desees revisar:
-git checkout parcial1-jose-brayner-minotta   # Examen Parcial 1: PWA + Ionic
-git checkout challenger-01                  # Reto 1: React Repaso
-git checkout challenger-02                  # Reto 2: PWA Netlify
-git checkout challenger-03                  # Reto 3: Ionic Task Manager + APK
-git checkout challenger-04                  # Reto 4: Ionic Storage & Auth
-git checkout challenger-05                  # Reto 5: Firebase Auth & Context API
-git checkout challenger-06                  # Reto 6: Firestore + Realtime DB + Dexie + Network
-git checkout challenger-07                  # Reto 7: Sensores Nativos + APK Android
-git checkout challenger-08                  # Reto 8: Supabase Auth + RLS + Realtime + Storage + APK
-git checkout challenger-09                  # Reto 9: Leaflet + Network + Haptics + Device + Preferences + APK
-git checkout challenger-10                  # Reto 10: API de GIPHY + Axios + AbortController + APK
-git checkout proyecto-final               # Proyecto Final: Manada (José Brayner Minotta Ruiz y Gabriela Chávez)
+### Consumo de la API de Open-Meteo
+Cada vez que se obtiene la ubicación (y cada vez que se vuelve a tocar "Ubicarme") se consultan, en paralelo, con las coordenadas reales del dispositivo:
+- **Clima:** `GET https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lng}&current=temperature_2m,relative_humidity_2m`
+- **Elevación:** `GET https://api.open-meteo.com/v1/elevation?latitude={lat}&longitude={lng}`
 
-# 3. En cada rama, instalar dependencias y ejecutar:
-npm install
-npm run dev
+### Acelerómetro con `@capacitor/motion`
+- En el Paso 2, el botón **"Capturar movimiento"** inicia la escucha del acelerómetro durante **3 segundos exactos**, con cuenta regresiva y anillo de progreso.
+- Los valores `X`, `Y` y `Z` se actualizan en pantalla en tiempo real.
+- Al cumplirse los 3 segundos se guarda la última muestra válida y se detiene el listener con `remove()`.
+
+### Guardado en Supabase
+- **Validación:** el botón "Guardar reporte" solo se habilita con todos los datos completos (ubicación, clima, lectura del acelerómetro, categoría y descripción). Los datos que faltan se resaltan en el resumen del Paso 3.
+- Al guardar: confirmación animada, el marcador nuevo aparece de inmediato en el mapa y el formulario se limpia.
+- Al cerrar y volver a abrir la app, los reportes se recargan desde Supabase.
+
+### Manejo de errores
+Mensajes claros con botón **"Reintentar"** cuando:
+- Se niega el permiso de ubicación o no hay señal GPS.
+- Falla la consulta a Open-Meteo.
+- Falla el guardado en Supabase.
+- No se pueden cargar los reportes o el mapa base.
+- No llegan datos del acelerómetro.
+
+---
+
+## 3. Flujo de un Reporte
+
+```
+   +------------------------------------------------------------+
+   |                    CREAR REPORTE (3 PASOS)                 |
+   +------------------------------------------------------------+
+                                 |
+                                 v
+   [Paso 1: Ubicación]
+   @capacitor/geolocation  ->  latitud / longitud
+   Open-Meteo forecast     ->  temperatura (°C) y humedad (%)
+   Open-Meteo elevation    ->  elevación (m)
+                                 |
+                                 v
+   [Paso 2: Movimiento]
+   @capacitor/motion  ->  escucha durante 3 segundos
+   Valores X / Y / Z en vivo  ->  última muestra válida
+   Listener detenido con remove()
+                                 |
+                                 v
+   [Paso 3: Hallazgo]
+   Categoría (Obstáculo / Infraestructura / Otro) + descripción
+   Validación: todos los datos completos
+                                 |
+                                 v
+   [Supabase: tabla reportes]
+   INSERT protegido con RLS (user_id = auth.uid())
+                                 |
+                                 v
+   [Mapa] marcador nuevo inmediato + formulario limpio
 ```
 
 ---
 
-## 📱 Archivos APK Compilados para Pruebas en Android
+## 4. Arquitectura del Proyecto
 
-| Proyecto | Archivo APK | Ruta en el Repositorio |
-| :--- | :--- | :--- |
-| **Reto 3** | `TaskManager.apk` | En la rama [`challenger-03`](https://github.com/jbrayner123/Desarrollo-Movil/blob/challenger-03/TaskManager.apk) |
-| **Reto 7** | `challenger-07-debug.apk` | En la rama [`challenger-07`](https://github.com/jbrayner123/Desarrollo-Movil/blob/challenger-07/challenger-07-debug.apk) |
-| **Reto 8** | `challenger-08-debug.apk` | En la rama [`challenger-08`](https://github.com/jbrayner123/Desarrollo-Movil/blob/challenger-08/challenger-08-debug.apk) |
-| **Reto 9** | `challenger-09-debug.apk` | En la rama [`challenger-09`](https://github.com/jbrayner123/Desarrollo-Movil/blob/challenger-09/challenger-09-debug.apk) |
-| **Reto 10** | `challenger-10-debug.apk` | En la rama [`challenger-10`](https://github.com/jbrayner123/Desarrollo-Movil/blob/challenger-10/challenger-10-debug.apk) |
+```text
+src/
+├── components/
+│   ├── WaveHeader.tsx        Encabezado orgánico en azul noche con ondas y gotas
+│   ├── BottomNav.tsx         Barra de navegación flotante
+│   ├── CampusMap.tsx         Mapa Leaflet, marcadores, ubicación del usuario y capa de carga
+│   ├── ReportSheet.tsx       Hoja inferior con el detalle de un reporte
+│   ├── MetricCard.tsx        Tarjetas tipo dashboard (temperatura, humedad, elevación)
+│   ├── ErrorBanner.tsx       Mensaje de error con botón "Reintentar"
+│   └── categoria.ts          Íconos por categoría y formato de fechas
+├── context/
+│   └── AppContext.tsx        Sesión de Supabase Auth y lista de reportes
+├── hooks/
+│   ├── useUbicacion.ts       GPS (@capacitor/geolocation) + clima de Open-Meteo
+│   └── useAcelerometro.ts    Lectura de 3 segundos con @capacitor/motion
+├── lib/
+│   └── supabase.ts           Cliente de Supabase con sesión persistente
+├── pages/
+│   ├── Auth.tsx              Inicio de sesión y registro
+│   ├── MapPage.tsx           Mapa principal, "Ubicarme" y botón "+"
+│   ├── NewReport.tsx         Flujo de crear reporte en 3 pasos
+│   ├── ReportsPage.tsx       Lista de reportes con filtro
+│   └── ProfilePage.tsx       Perfil, aportes y cierre de sesión
+├── services/
+│   ├── openMeteo.ts          Consulta de clima y elevación
+│   └── reportes.ts           Lectura e inserción en la tabla "reportes"
+├── theme/                    Tokens de diseño, curvas de animación y estilos globales
+└── types/                    Tipos de Reporte, Lectura y Clima
+supabase/
+└── reportes.sql              Script de la tabla y sus políticas RLS
+```
+
+### useUbicacion (`src/hooks/useUbicacion.ts`)
+- Revisa y solicita el permiso de ubicación con `Geolocation.checkPermissions` y `requestPermissions`.
+- Obtiene la posición con `Geolocation.getCurrentPosition({ enableHighAccuracy: true })`.
+- Con cada nueva posición consulta el clima y la elevación en Open-Meteo, cancelando con `AbortController` la consulta anterior o la pendiente al salir de la pantalla.
+- Expone los estados de carga y los errores de ubicación y de clima por separado, cada uno con su reintento.
+
+### useAcelerometro (`src/hooks/useAcelerometro.ts`)
+- Se suscribe a `Motion.addListener('accel', ...)` y lee `accelerationIncludingGravity`.
+- Controla la ventana de 3 segundos con un reloj, actualiza la cuenta regresiva y los valores en vivo.
+- Al terminar guarda la última muestra válida y llama a `remove()` para liberar el sensor; también lo libera si se sale de la pantalla a mitad de la medición.
 
 ---
 
-## 👤 Información del Estudiante
+## 5. Base de Datos en Supabase
 
-- **Estudiante**: José Brayner Minotta
-- **Proyecto Final en equipo con**: Gabriela Chávez ([@Chavezgaby08](https://github.com/Chavezgaby08))
-- **Asignatura**: Desarrollo de Aplicaciones Web y Móviles
-- **Repositorio Oficial**: [https://github.com/jbrayner123/Desarrollo-Movil](https://github.com/jbrayner123/Desarrollo-Movil)
+El archivo [`supabase/reportes.sql`](./supabase/reportes.sql) crea la tabla y sus políticas. Se ejecuta completo en **Supabase, SQL Editor, New query, Run**.
+
+### Tabla `reportes`
+
+| Grupo | Columnas |
+| :--- | :--- |
+| Identificación | `id` (uuid), `created_at` (timestamptz), `user_id` (uuid, referencia a `auth.users`) |
+| Reporte | `categoria` (Obstáculo, Infraestructura u Otro), `descripcion` (5 a 160 caracteres) |
+| Ubicación | `latitud`, `longitud` |
+| Acelerómetro | `accel_x`, `accel_y`, `accel_z` (m/s²) |
+| Clima | `temperatura_c`, `humedad_pct`, `elevacion_m` |
+
+### Políticas RLS
+
+| Política | Operación | Regla |
+| :--- | :--- | :--- |
+| `ver reportes` | SELECT | Cualquier usuario con sesión ve todos los reportes del campus |
+| `crear mis reportes` | INSERT | Solo se pueden crear reportes con `user_id = auth.uid()` |
+| `borrar mis reportes` | DELETE | Cada usuario solo borra sus propios reportes |
+
+### Ejemplo de un reporte guardado
+
+```json
+{
+  "id": "b1e6f2a4-7c2d-4c8e-9a31-2f0d5e7a9c10",
+  "created_at": "2026-11-28T17:20:00.000Z",
+  "user_id": "428a85dd-0000-0000-0000-000000000000",
+  "categoria": "Obstáculo",
+  "descripcion": "Rama caída bloquea el sendero peatonal junto al lago.",
+  "latitud": 3.35312,
+  "longitud": -76.52205,
+  "accel_x": 0.134,
+  "accel_y": 9.792,
+  "accel_z": -0.211,
+  "temperatura_c": 27.3,
+  "humedad_pct": 63,
+  "elevacion_m": 987
+}
+```
+
+---
+
+## 6. Diseño de la Interfaz
+
+| Elemento | Valor |
+| :--- | :--- |
+| Fondo principal | Blanco `#FFFFFF` |
+| Superficies y encabezados | Azul noche `#191927` |
+| Acento primario | Durazno `#F7B186` |
+| Texto secundario | Gris `#6E7180` |
+| Bordes | `1.5px solid #191927` |
+| Botones e inputs | Formato píldora (`border-radius: 9999px`) |
+| Íconos | Lucide React |
+| Tipografía | Montserrat |
+
+- No se usan los componentes con estilo por defecto de Ionic (`ion-header`, `ion-button`, `ion-card`): toda la interfaz es propia.
+- Sin emojis ni degradados.
+- **Animaciones:**
+  - Las pantallas entran escalonadas y los botones responden con un resorte leve al soltarlos.
+  - El encabezado baja y sus ondas se asientan como un líquido, y los marcadores caen escalonados sobre el mapa.
+  - En el Paso 1, el ícono de coordenadas late como un radar mientras busca señal.
+  - Al guardar, el check de confirmación se dibuja trazo a trazo.
+  - Se respeta la preferencia del sistema de reducir movimiento.
+
+---
+
+## 7. Instalación y Ejecución
+
+### Requisitos
+- Node.js 20 o superior.
+- Un proyecto de Supabase con la tabla creada desde `supabase/reportes.sql`.
+- Para compilar en Android: Android Studio (SDK de Android) y JDK 21.
+
+### Variables de entorno
+Copiar `.env.example` como `.env` y completar los valores de **Supabase, Project Settings, API**:
+
+```env
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+```
+
+### Ejecutar en el navegador
+
+```bash
+git clone https://github.com/jbrayner123/Desarrollo-Movil.git
+cd Desarrollo-Movil
+git checkout parcial-03-jose-brayner-minotta
+npm install
+npm run dev
+```
+
+### Compilar el APK de Android
+
+```bash
+npm run build
+npx cap sync android
+cd android
+./gradlew assembleDebug
+```
+
+El APK queda en `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+---
+
+## 8. Tecnologías
+
+| Área | Tecnología |
+| :--- | :--- |
+| Interfaz | Ionic React 8, React 19, TypeScript, SCSS Modules |
+| Empaquetado | Vite |
+| App nativa | Capacitor 8 (Android) |
+| Sensores | `@capacitor/geolocation`, `@capacitor/motion` |
+| Mapa | Leaflet y React Leaflet con mapa base de Esri |
+| API externa | Open-Meteo (clima y elevación) |
+| Backend | Supabase Auth y PostgreSQL con RLS |
+
+---
+
+## Información del Estudiante
+
+- **Estudiante:** José Brayner Minotta Ruiz
+- **Asignatura:** Desarrollo de Aplicaciones Web y Móviles
+- **Repositorio:** [https://github.com/jbrayner123/Desarrollo-Movil](https://github.com/jbrayner123/Desarrollo-Movil)
