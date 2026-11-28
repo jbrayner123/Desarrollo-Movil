@@ -1,0 +1,219 @@
+@use '../theme/tokens' as *;
+
+.wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #eef0f4;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+// Aparicion suave del mapa cuando llegan las teselas.
+.fade {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 600ms $ease-out, transform 900ms $ease-out;
+}
+
+.fadeReady {
+  opacity: 1;
+  transform: none;
+}
+
+// Capa de carga: fondo plano con una gota que rebota.
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #eef0f4;
+  transition: opacity 500ms $ease-out, visibility 500ms;
+
+  p {
+    color: $gray;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+}
+
+.loadingDone {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loadingPin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  background: $ink;
+  border: 3px solid $peach;
+  animation: bounce 1s $ease infinite;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: rotate(-45deg) translate(0, 0);
+  }
+  50% {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+}
+
+// Aviso si el mapa base no pudo cargar.
+.offline {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: min(280px, 80%);
+  padding: 18px;
+  border-radius: $radius;
+  border: $border;
+  background: $white;
+  text-align: center;
+  animation: pop-in 480ms $spring both;
+
+  p {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  button {
+    @include reset-button;
+    @include press(0.94);
+    height: 42px;
+    padding: 0 20px;
+    border-radius: $pill;
+    background: $ink;
+    color: $white;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+}
+
+// Contenedor de cada marcador: cae escalonado al cargar el mapa.
+.drop {
+  display: block;
+  animation: pin-fall 640ms $spring both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes pin-fall {
+  from {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Mapa base en grises suaves: los marcadores oscuros y durazno resaltan sobre el.
+.tiles {
+  filter: grayscale(1) contrast(1.05) brightness(1.04);
+}
+
+// Marcador en forma de gota, como las de la referencia visual.
+.pin {
+  position: relative;
+  display: block;
+  width: 42px;
+  height: 42px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  background: $ink;
+  border: 2.5px solid $white;
+  box-shadow: 0 6px 14px rgba(25, 25, 39, 0.3);
+  transition: transform 420ms $spring, background-color 280ms $ease;
+}
+
+.pinInner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: rotate(45deg);
+  color: $peach;
+}
+
+.pinActive {
+  background: $peach;
+  transform: rotate(-45deg) scale(1.15);
+
+  .pinInner {
+    color: $ink;
+  }
+}
+
+.pinNew {
+  animation: pin-drop 700ms $ease both;
+}
+
+@keyframes pin-drop {
+  0% {
+    transform: rotate(-45deg) translate(30px, -30px);
+    opacity: 0;
+  }
+  70% {
+    transform: rotate(-45deg) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-45deg);
+  }
+}
+
+// Ubicacion del usuario con un halo que respira.
+.me {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(247, 177, 134, 0.45);
+    animation: breathe 2.2s ease-in-out infinite;
+  }
+
+  span {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: $ink;
+    border: 3px solid $peach;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.75);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.35;
+  }
+}
