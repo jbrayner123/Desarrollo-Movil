@@ -42,3 +42,7 @@ lerna-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# Variables de entorno (claves de Supabase)
+.env
+!.env.example
