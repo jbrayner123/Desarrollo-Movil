@@ -1,0 +1,179 @@
+@use '../theme/tokens' as *;
+
+.screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+// El encabezado flota sobre el mapa: el mapa se ve a traves de las "gotas".
+.headerLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+
+  button {
+    pointer-events: auto;
+  }
+}
+
+.mapLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hello {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.title {
+  margin: 2px 0 14px;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 -22px;
+  padding: 0 22px 4px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.counter {
+  position: absolute;
+  top: calc(176px + var(--app-safe-top));
+  right: 18px;
+  z-index: 10;
+  padding: 7px 14px;
+  border-radius: $pill;
+  border: $border;
+  background: $white;
+  font-size: 0.78rem;
+  font-weight: 600;
+  animation: pop-in 480ms $spring both;
+}
+
+// Pila inferior: errores, clima del punto y botones flotantes.
+.bottomStack {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: calc(100px + var(--app-safe-bottom));
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.locate {
+  height: 52px;
+  padding: 0 22px;
+  box-shadow: 0 8px 18px rgba(25, 25, 39, 0.14);
+}
+
+.spinning {
+  animation: spin 900ms linear infinite;
+}
+
+// Clima del punto donde esta el usuario (Open-Meteo).
+.weather {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 6px 6px 6px 8px;
+  border-radius: $pill;
+  background: $ink;
+  color: $white;
+  box-shadow: 0 10px 22px rgba(25, 25, 39, 0.22);
+  animation: pop-in 520ms $spring both;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: $pill;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  svg {
+    width: 15px;
+    height: 15px;
+    color: $peach;
+  }
+
+  button {
+    @include reset-button;
+    @include press(0.9);
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+
+    svg {
+      color: $white;
+    }
+  }
+}
+
+.fab {
+  @include reset-button;
+  @include press(0.9);
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: $border;
+  background: $peach;
+  color: $ink;
+  box-shadow: 0 10px 22px rgba(25, 25, 39, 0.22);
+  animation: pop-in 620ms $spring 260ms backwards;
+
+  svg {
+    width: 28px;
+    height: 28px;
+    stroke-width: 2.5;
+    transition: transform 420ms $spring;
+  }
+
+  &:active svg {
+    transform: rotate(90deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

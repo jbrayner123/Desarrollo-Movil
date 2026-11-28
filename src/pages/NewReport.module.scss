@@ -1,0 +1,585 @@
+@use '../theme/tokens' as *;
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.back {
+  @include reset-button;
+  @include press(0.9);
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.stepLabel {
+  padding: 6px 14px;
+  border-radius: $pill;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.title {
+  margin: 14px 0 16px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+// Indicador de pasos: circulos unidos por una linea, con el nombre debajo.
+// Cada paso ocupa un tercio del ancho, asi cabe en cualquier pantalla.
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: rgba(255, 255, 255, 0.55);
+
+    // Linea que une cada circulo con el siguiente.
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: calc(50% + 22px);
+      right: calc(-50% + 22px);
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.2);
+      transition: background-color 300ms $ease;
+    }
+  }
+
+  em {
+    max-width: 100%;
+    font-style: normal;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .done::after {
+    background: $peach !important;
+  }
+
+  .current,
+  .done {
+    color: $white;
+  }
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  font-size: 0.86rem;
+  font-weight: 800;
+  transition: background-color 300ms $ease, color 300ms $ease, border-color 300ms $ease, transform 300ms $ease;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 3;
+  }
+}
+
+.current .dot {
+  border-color: $peach;
+  background: $peach;
+  color: $ink;
+  transform: scale(1.1);
+}
+
+.done .dot {
+  border-color: $white;
+  background: $white;
+  color: $ink;
+}
+
+.body {
+  padding: 4px 22px calc(120px + var(--app-safe-bottom));
+}
+
+.panel {
+  animation: step-in $dur-slow $ease-out both;
+
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+}
+
+.hint {
+  margin: 6px 0 20px;
+  color: $gray;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.section {
+  margin: 24px 0 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// ---- Paso 1 ----------------------------------------------------------------------
+.coords {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 14px 18px;
+  border-radius: $radius;
+  border: $border;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  small {
+    color: $gray;
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.coordsIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: $ink;
+  color: $peach;
+
+  svg {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+.muted {
+  color: $gray;
+  font-weight: 600 !important;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+
+  > * {
+    min-width: 0;
+  }
+}
+
+.spinning {
+  animation: spin 900ms linear infinite;
+}
+
+// ---- Paso 2 ----------------------------------------------------------------------
+.capture {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 8px auto 0;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  fill: none;
+  stroke: #ececf1;
+  stroke-width: 6;
+}
+
+.ringFill {
+  fill: none;
+  stroke: $peach;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 339.3;
+}
+
+.captureBtn {
+  @include reset-button;
+  @include press(0.95);
+  position: absolute;
+  inset: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 50%;
+  border: $border;
+  background: $ink;
+  color: $white;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 22px;
+
+  svg {
+    width: 30px;
+    height: 30px;
+    color: $peach;
+  }
+}
+
+.captureDone {
+  background: $peach;
+  color: $ink;
+
+  svg {
+    color: $ink;
+  }
+}
+
+.count {
+  font-size: 3.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: $peach;
+  animation: pop-in 420ms $ease both;
+}
+
+.status {
+  margin: 14px 0 18px;
+  text-align: center;
+  color: $gray;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.axes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.axis {
+  transition: background-color 360ms $ease-out, color 360ms $ease-out, transform 420ms $spring;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px;
+  border-radius: $radius;
+  border: $border;
+  transition: background-color 240ms $ease, color 240ms $ease;
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: $ink;
+    color: $white;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  strong {
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  small {
+    color: $gray;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+}
+
+.axisLive {
+  transform: translateY(-3px);
+  background: $ink;
+  color: $white;
+
+  span {
+    background: $peach;
+    color: $ink;
+  }
+
+  small {
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+// ---- Paso 3 ----------------------------------------------------------------------
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.textLabel {
+  display: block;
+  margin: 22px 0 8px 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.textarea {
+  width: 100%;
+  padding: 16px 20px;
+  border: $border;
+  border-radius: 26px;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: $ink;
+  resize: none;
+  outline: none;
+  transition: box-shadow 200ms $ease;
+
+  &:focus {
+    box-shadow: 0 0 0 4px $peach-soft;
+  }
+
+  &::placeholder {
+    color: $gray;
+  }
+}
+
+.counter {
+  margin: 6px 14px 0 0;
+  text-align: right;
+  color: $gray;
+  font-size: 0.74rem;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: $pill;
+    background: $surface;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+// ---- Pie y confirmacion ------------------------------------------------------------
+.footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 14px 22px calc(18px + var(--app-safe-bottom));
+  background: $white;
+  border-top: 1.5px solid #eeeef2;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid rgba(25, 25, 39, 0.25);
+  border-top-color: $ink;
+  animation: spin 700ms linear infinite;
+}
+
+.success {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: $ink;
+  color: $white;
+  animation: fade 260ms ease both;
+
+  strong {
+    font-size: 1.5rem;
+    font-weight: 800;
+    animation: value-in 520ms $ease-out 380ms both;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.92rem;
+    animation: value-in 520ms $ease-out 460ms both;
+  }
+}
+
+.successIcon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: $peach;
+  animation: pop-in 560ms $spring both;
+
+  // El check se "dibuja" despues de que aparece el circulo.
+  svg {
+    width: 48px;
+    height: 48px;
+    fill: none;
+    stroke: $ink;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  path {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: draw 520ms $ease-out 320ms forwards;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+// Al avanzar, el paso entra desde la derecha; al volver, desde la izquierda.
+.fromLeft {
+  animation-name: step-in-left;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes step-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Coordenadas: el icono late mientras busca senal y el valor aparece suavemente.
+.coordsSearching {
+  animation: radar 1.2s $ease infinite;
+}
+
+.coordsValue {
+  animation: value-in 520ms $spring both;
+}
+
+@keyframes radar {
+  0% {
+    box-shadow: 0 0 0 0 rgba(247, 177, 134, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(247, 177, 134, 0);
+  }
+}
+
+@keyframes value-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+// Captura: el circulo respira mientras mide.
+.captureLive .captureBtn {
+  animation: live 1s ease-in-out infinite;
+}
+
+@keyframes live {
+  50% {
+    box-shadow: 0 0 0 10px rgba(247, 177, 134, 0.18);
+  }
+}
+
+.checkIn {
+  animation: pop-in 520ms $spring both;
+}
+
+.missing {
+  background: #fff1e9 !important;
+  color: $danger;
+}
+
+.saveError {
+  margin-top: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

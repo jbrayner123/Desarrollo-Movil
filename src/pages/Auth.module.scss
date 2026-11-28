@@ -1,0 +1,127 @@
+@use '../theme/tokens' as *;
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: pop-in 520ms $ease both;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  background: $peach;
+  color: $ink;
+
+  svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 2.1;
+  }
+}
+
+.brandName {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.body {
+  padding: 8px 26px calc(32px + var(--app-safe-bottom));
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+}
+
+.lead {
+  margin: 8px 0 26px;
+  color: $gray;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  > button {
+    margin-top: 6px;
+  }
+}
+
+.eye {
+  @include reset-button;
+  @include press(0.9);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+
+  svg {
+    color: $ink;
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 16px;
+  color: $gray;
+  font-size: 0.82rem;
+  font-weight: 600;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: #e3e4ea;
+  }
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid rgba(25, 25, 39, 0.25);
+  border-top-color: $ink;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.notice {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border-radius: $radius;
+  background: $ink;
+  color: $white;
+
+  svg {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    color: $peach;
+  }
+
+  p {
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+}
