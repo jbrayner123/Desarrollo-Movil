@@ -1,0 +1,109 @@
+@use '../theme/tokens' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  min-height: 112px;
+  padding: 12px;
+  border-radius: $radius;
+  border: $border;
+}
+
+.ink {
+  background: $ink;
+  color: $white;
+}
+
+.peach {
+  background: $peach;
+  color: $ink;
+}
+
+.light {
+  background: $white;
+  color: $ink;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.peach .icon,
+.light .icon {
+  background: rgba(25, 25, 39, 0.08);
+}
+
+.label {
+  max-width: 100%;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.value {
+  white-space: nowrap;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+
+  small {
+    margin-left: 3px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+}
+
+.skeleton {
+  display: inline-block;
+  width: 64px;
+  height: 22px;
+  border-radius: 8px;
+  background: currentColor;
+  opacity: 0.16;
+  animation: breathe 1.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.32;
+  }
+}
+
+// El valor aparece con un pequeno salto cuando llega el dato.
+.value {
+  animation: value-in 480ms $spring both;
+}
+
+@keyframes value-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+}

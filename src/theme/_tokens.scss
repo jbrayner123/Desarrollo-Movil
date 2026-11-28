@@ -1,0 +1,50 @@
+// Tokens de diseno de Alerta Campus.
+// Uso en modulos: @use '../theme/tokens' as *;
+
+$white: #ffffff;
+$ink: #191927;
+$ink-soft: #2a2a3b;
+$peach: #f7b186;
+$peach-soft: #fde8da;
+$gray: #6e7180;
+$line: #191927;
+$surface: #f6f6f8;
+$danger: #e05d5d;
+
+$border: 1.5px solid $line;
+$pill: 9999px;
+$radius: 22px;
+$radius-sm: 16px;
+
+$font: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+// Curvas de movimiento: salida suave tipo "expo" y un resorte leve para elementos que aparecen.
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+$spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+$dur-fast: 160ms;
+$dur: 320ms;
+$dur-slow: 560ms;
+
+// Al presionar se encoge rapido; al soltar vuelve con un resorte leve.
+@mixin press($scale: 0.96) {
+  transition: transform 420ms $spring, background-color 240ms $ease, color 240ms $ease, box-shadow 240ms $ease, opacity 240ms $ease;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  will-change: transform;
+
+  &:active {
+    transform: scale($scale);
+    transition-duration: 90ms;
+    transition-timing-function: ease-out;
+  }
+}
+
+@mixin reset-button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}

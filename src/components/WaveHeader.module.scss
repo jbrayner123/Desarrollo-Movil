@@ -1,0 +1,92 @@
+@use '../theme/tokens' as *;
+
+.header {
+  position: relative;
+  z-index: 5;
+  color: $white;
+  padding-bottom: 46px;
+  animation: header-in $dur-slow $ease-out both;
+}
+
+.inner {
+  position: relative;
+  background: $ink;
+  padding: calc(18px + var(--app-safe-top)) 22px 14px;
+}
+
+.tall .inner {
+  padding-top: calc(44px + var(--app-safe-top));
+  padding-bottom: 36px;
+}
+
+.wave {
+  transform-origin: top center;
+  animation: wave-settle 900ms $ease-out both;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 48px;
+  fill: $ink;
+  pointer-events: none;
+}
+
+// Gotas sueltas bajo el encabezado.
+.drop {
+  position: absolute;
+  bottom: 2px;
+  width: 9px;
+  height: 12px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: $ink;
+  animation: drip 3.6s $ease infinite;
+}
+
+.dropA {
+  left: 35.5%;
+}
+
+.dropB {
+  left: 79%;
+  width: 7px;
+  height: 9px;
+  animation-delay: 1.4s;
+}
+
+@keyframes header-in {
+  from {
+    transform: translateY(-24px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+// Las ondas "caen" y se asientan, como un liquido.
+@keyframes wave-settle {
+  0% {
+    transform: scaleY(0.2);
+  }
+  60% {
+    transform: scaleY(1.12);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes drip {
+  0%,
+  60% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}

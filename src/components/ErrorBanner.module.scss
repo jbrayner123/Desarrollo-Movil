@@ -1,0 +1,79 @@
+@use '../theme/tokens' as *;
+
+.banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  padding: 14px 16px;
+  border-radius: $radius;
+  border: $border;
+  background: #fff4ee;
+  animation: shake-in 480ms $ease-out both;
+
+  p {
+    flex: 1;
+    min-width: 160px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: $danger;
+}
+
+.retry {
+  @include reset-button;
+  @include press(0.94);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: $pill;
+  background: $ink;
+  color: $white;
+  font-size: 0.82rem;
+  font-weight: 700;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.spin {
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes shake-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

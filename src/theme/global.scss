@@ -1,0 +1,270 @@
+@use './tokens' as *;
+
+:root {
+  --ion-font-family: #{$font};
+  --ion-background-color: #{$white};
+  --ion-text-color: #{$ink};
+  --ion-color-primary: #{$ink};
+  --app-safe-top: var(--ion-safe-area-top, 0px);
+  --app-safe-bottom: var(--ion-safe-area-bottom, 0px);
+}
+
+html,
+body {
+  font-family: $font;
+  background: #e9e9ef;
+  color: $ink;
+  -webkit-font-smoothing: antialiased;
+}
+
+// En pantallas grandes la app se ve como un telefono centrado.
+@media (min-width: 640px) {
+  ion-app {
+    left: 0;
+    right: 0;
+    width: 430px;
+    margin: 0 auto;
+    box-shadow: 0 0 0 1.5px $ink, 0 20px 60px rgba(25, 25, 39, 0.18);
+  }
+}
+
+ion-content {
+  --background: #{$white};
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+// ---- Botones pildora ---------------------------------------------------------
+.btn {
+  @include reset-button;
+  @include press(0.97);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: $pill;
+  border: $border;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.2;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-peach {
+  background: $peach;
+  color: $ink;
+}
+
+.btn-ink {
+  background: $ink;
+  color: $white;
+}
+
+.btn-outline {
+  background: $white;
+  color: $ink;
+}
+
+// ---- Campos pildora --------------------------------------------------------------
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    padding-left: 18px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: $ink;
+  }
+}
+
+.input-pill {
+  transition: box-shadow 260ms $ease, border-color 260ms $ease, transform 260ms $ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+  padding: 0 20px;
+  border: $border;
+  border-radius: $pill;
+  background: $white;
+
+  &:focus-within {
+    box-shadow: 0 0 0 4px $peach-soft;
+
+    svg {
+      color: $ink;
+    }
+  }
+
+  svg {
+    transition: color 260ms $ease;
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    color: $gray;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 0.95rem;
+    color: $ink;
+
+    &::placeholder {
+      color: $gray;
+    }
+  }
+}
+
+// ---- Chips ------------------------------------------------------------------------
+.chip {
+  @include reset-button;
+  @include press(0.94);
+  transition: transform 420ms $spring, background-color 280ms $ease, color 280ms $ease, border-color 280ms $ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: $pill;
+  border: $border;
+  background: $white;
+  color: $ink;
+  font-size: 0.86rem;
+  font-weight: 600;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.chip-active {
+  background: $ink;
+  color: $white;
+}
+
+.chip-on-ink {
+  border-color: $white;
+  background: transparent;
+  color: $white;
+
+  &.chip-active {
+    background: $peach;
+    border-color: $peach;
+    color: $ink;
+  }
+}
+
+// ---- Animaciones ------------------------------------------------------------------
+.enter-up {
+  opacity: 0;
+  animation: enter-up $dur-slow $ease-out forwards;
+  animation-delay: calc(60ms + var(--i, 0) * 55ms);
+}
+
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// Pantalla de inicio mientras se recupera la sesion.
+.splash {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: $ink;
+}
+
+.splash-logo {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 26px;
+  background: $peach;
+  color: $ink;
+  animation: pop-in 620ms $spring both, breathe-logo 1.6s ease-in-out 620ms infinite;
+
+  svg {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@keyframes breathe-logo {
+  50% {
+    transform: scale(0.94);
+  }
+}
+
+// Marcadores y popups de Leaflet con la identidad de la app.
+.leaflet-container {
+  font-family: $font;
+  background: #eef0f4;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
