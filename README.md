@@ -25,12 +25,12 @@ Manada es un proyecto de **José Brayner Minotta Ruiz** y **Gabriela Chávez**, 
 
 ## Documentación
 
-La documentación completa del proyecto está disponible en Word y en PDF:
+La documentación completa del proyecto está disponible en Word y en PDF, para verla directamente en Google Drive:
 
-| Formato | Archivo |
-| :--- | :--- |
-| Word | [Manada-Documentacion.docx](docs/Manada-Documentacion.docx) |
-| PDF | [Manada-Documentacion.pdf](docs/Manada-Documentacion.pdf) |
+| Formato | Ver en Google Drive | Copia en el repositorio |
+| :--- | :--- | :--- |
+| Word | [Abrir documento Word](https://docs.google.com/document/d/1R0bzlVS_LW78uq8qSuuqTKzPT4IOLDmJ/edit?usp=sharing) | [Manada-Documentacion.docx](docs/Manada-Documentacion.docx) |
+| PDF | [Abrir documento PDF](https://drive.google.com/file/d/1WzIni3ctJINxZH2oYc-lLixOWrslRe3R/view?usp=sharing) | [Manada-Documentacion.pdf](docs/Manada-Documentacion.pdf) |
 
 ---
 
