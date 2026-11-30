@@ -17,25 +17,37 @@ Manada es un proyecto de **José Brayner Minotta Ruiz** y **Gabriela Chávez**, 
 | **José Brayner Minotta Ruiz** | [@jbrayner123](https://github.com/jbrayner123) |
 | **Gabriela Chávez** | [@Chavezgaby08](https://github.com/Chavezgaby08) |
 
-- **Prototipo de diseño:** [ver el prototipo en Lovable](https://lovable.dev/preview/dHw1Cri5Sg5MDZilffmWwVOv42qVmFNA). Es la maqueta visual de la que partimos: definimos ahí la identidad, las pantallas y la navegación, y luego las llevamos a esta aplicación real.
+- **Prototipo de diseño:** [ver el prototipo en Lovable](https://lovable.dev/preview/78TdSfCIJxX3blr8E4FOljNGQZJdDig3). Es la maqueta visual de la que partimos: definimos ahí la identidad, las pantallas y la navegación, y luego las llevamos a esta aplicación real.
 - **Rama del proyecto:** `proyecto-final`
 - **Ramas mezcladas en `main`:** `proyecto-final`
+
+---
+
+## Documentación
+
+La documentación completa del proyecto está disponible en Word y en PDF:
+
+| Formato | Archivo |
+| :--- | :--- |
+| Word | [Manada-Documentacion.docx](docs/Manada-Documentacion.docx) |
+| PDF | [Manada-Documentacion.pdf](docs/Manada-Documentacion.pdf) |
 
 ---
 
 ## Contenido
 
 1. [Contribuidores](#contribuidores)
-2. [Qué hace la aplicación](#qué-hace-la-aplicación)
-3. [Capturas de pantalla](#capturas-de-pantalla)
-4. [Tecnologías](#tecnologías)
-5. [Arquitectura del proyecto](#arquitectura-del-proyecto)
-6. [Modelo de datos y seguridad](#modelo-de-datos-y-seguridad)
-7. [Sensores nativos](#sensores-nativos)
-8. [APIs y servicios consumidos](#apis-y-servicios-consumidos)
-9. [Instalación y ejecución](#instalación-y-ejecución)
-10. [Compilar el APK de Android](#compilar-el-apk-de-android)
-11. [Cuentas de demostración](#cuentas-de-demostración)
+2. [Documentación](#documentación)
+3. [Qué hace la aplicación](#qué-hace-la-aplicación)
+4. [Capturas de pantalla](#capturas-de-pantalla)
+5. [Tecnologías](#tecnologías)
+6. [Arquitectura del proyecto](#arquitectura-del-proyecto)
+7. [Modelo de datos y seguridad](#modelo-de-datos-y-seguridad)
+8. [Sensores nativos](#sensores-nativos)
+9. [APIs y servicios consumidos](#apis-y-servicios-consumidos)
+10. [Instalación y ejecución](#instalación-y-ejecución)
+11. [Compilar el APK de Android](#compilar-el-apk-de-android)
+12. [Cuentas de demostración](#cuentas-de-demostración)
 
 ---
 
@@ -54,7 +66,7 @@ Al registrarse, cada persona elige cómo usará la app. El rol define qué puede
 
 ### Funcionalidades principales
 
-- **Feed en tiempo real** con cinco tipos de publicación: momentos (foto libre), paseos, mascotas perdidas, tips, avisos y promociones, con filtros, orden por recientes o populares, me gusta, comentarios y reportes.
+- **Feed en tiempo real** con seis tipos de publicación: momentos (foto libre), paseos, mascotas perdidas, tips, avisos y promociones, con filtros, orden por recientes o populares, me gusta, comentarios y reportes.
 - **Publicar con cámara y GPS:** la foto se toma con la cámara o la galería y se sube a Cloudinary; la ubicación se obtiene con el GPS y se convierte en una dirección legible.
 - **Mascotas perdidas:** reporte con foto, nombre y ubicación, visible en el mapa y con notificación local para el resto de la comunidad.
 - **Paseos:** cualquier dueño puede unirse a un paseo; la app avisa por chat al autor y programa un recordatorio.
@@ -69,7 +81,7 @@ Al registrarse, cada persona elige cómo usará la app. El rol define qué puede
 
 ### Diseño
 
-La interfaz parte del [prototipo hecho en Lovable](https://lovable.dev/preview/dHw1Cri5Sg5MDZilffmWwVOv42qVmFNA), que sirvió como maqueta de las pantallas principales (feed, veterinarias, mensajes y perfil) y de la barra de navegación. A partir de él se construyó la app real, manteniendo su identidad visual: diseño plano con fondo neutro `#F7F8FA`, tarjetas blancas con bordes suaves, amarillo y azul sólidos, sin gradientes ni emojis y con iconos de [Ionicons](https://ionic.io/ionicons). Incluye transiciones nativas entre pantallas, microinteracciones al presionar, animaciones de entrada escalonadas, esqueletos de carga y un encabezado que se oculta al desplazarse hacia abajo.
+La interfaz parte del [prototipo hecho en Lovable](https://lovable.dev/preview/78TdSfCIJxX3blr8E4FOljNGQZJdDig3), que sirvió como maqueta de las pantallas principales (feed, veterinarias, mensajes y perfil) y de la barra de navegación. A partir de él se construyó la app real, manteniendo su identidad visual: diseño plano con fondo neutro `#F7F8FA`, tarjetas blancas con bordes suaves, amarillo y azul sólidos, sin gradientes ni emojis y con iconos de [Ionicons](https://ionic.io/ionicons). Incluye transiciones nativas entre pantallas, microinteracciones al presionar, animaciones de entrada escalonadas, esqueletos de carga y un encabezado que se oculta al desplazarse hacia abajo.
 
 ---
 
